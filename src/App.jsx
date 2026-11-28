@@ -1,6 +1,7 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { FaXmark } from 'react-icons/fa6'
 import { AppProvider, useApp } from './context/AppContext'
+import { isSupabaseConfigured } from './services/supabase'
 import ProtectedRoute from './components/ProtectedRoute'
 import Navbar from './components/Navbar'
 import Login from './pages/Login'
@@ -35,6 +36,12 @@ function Shell() {
   const { user } = useApp()
   return (
     <div className="min-h-screen bg-surface text-slate-200">
+      {!isSupabaseConfigured ? (
+        <div className="bg-loss/15 px-4 py-2 text-center text-xs text-loss">
+          Supabase is not configured — set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY (repo Secrets) and
+          re-run the deploy workflow.
+        </div>
+      ) : null}
       {user ? <Navbar /> : null}
       <main>
         <Routes>
